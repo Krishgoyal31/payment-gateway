@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPI Payment Gateway - All Apps</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        .amount-section {
+            margin-bottom: 30px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        .payment-methods {
+            margin-bottom: 30px;
+        }
+        .method-title {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        .upi-apps {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .upi-app-btn {
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .upi-app-btn:hover {
+            border-color: #667eea;
+            background: #f7f7ff;
+            transform: translateY(-2px);
+        }
+        .upi-app-btn.gpay { color: #1a73e8; }
+        .upi-app-btn.phonepe { color: #5f259f; }
+        .upi-app-btn.paytm { color: #00b9f5; }
+        .upi-app-btn.bhim { color: #f26522; }
+        .any-app-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .any-app-btn:hover {
+            transform: translateY(-2px);
+        }
+        .divider {
+            text-align: center;
+            margin: 20px 0;
+            color: #999;
+            position: relative;
+        }
+        .divider::before,
+        .divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 40%;
+            height: 1px;
+            background: #e0e0e0;
+        }
+        .divider::before { left: 0; }
+        .divider::after { right: 0; }
+        .qr-section {
+            text-align: center;
+            padding: 20px;
+            background: #f7f7ff;
+            border-radius: 12px;
+            display: none;
+        }
+        .qr-section.active {
+            display: block;
+        }
+        .qr-section img {
+            max-width: 250px;
+            width: 100%;
+            margin: 20px 0;
+        }
+        .info-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px;
+            margin-top: 20px;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #856404;
+        }
+        .device-info {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e3f2fd;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #1565c0;
+        }
+        @media (max-width: 480px) {
+            .container { padding: 25px; }
+            .upi-apps { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 UPI Payment Gateway</h1>
+        <p class="subtitle">Works with ALL UPI apps - No backend required!</p>
+        
+        <div class="amount-section">
+            <label for="amount">Enter Amount (₹)</label>
+            <input type="number" id="amount" value="101" min="1" step="1" placeholder="Enter amount">
+        </div>
+        
+        <div class="payment-methods">
+            <div class="method-title">Choose Your UPI App:</div>
+            
+            <div class="upi-apps">
+                <button class="upi-app-btn gpay" data-app="gpay">
+                    💳 Google Pay
+                </button>
+                <button class="upi-app-btn phonepe" data-app="phonepe">
+                    📱 PhonePe
+                </button>
+                <button class="upi-app-btn paytm" data-app="paytm">
+                    💰 Paytm
+                </button>
+                <button class="upi-app-btn bhim" data-app="bhim">
+                    🏦 BHIM
+                </button>
+            </div>
+            
+            <button class="any-app-btn" id="pay-any-app">
+                Pay with Any UPI App
+            </button>
+        </div>
+        
+        <div class="divider">OR</div>
+        
+        <button class="any-app-btn" id="show-qr" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+            📷 Show QR Code
+        </button>
+        
+        <div class="qr-section" id="qr-section">
+            <h3>Scan with Any UPI App</h3>
+            <div id="qr-container"></div>
+            <button class="any-app-btn" onclick="document.getElementById('qr-section').classList.remove('active')">
+                Close
+            </button>
+        </div>
+        
+        <div class="info-box">
+            💡 <strong>Tip:</strong> Payment will open your default UPI app. Complete the payment there and return to verify.
+        </div>
+        
+        <div class="device-info" id="device-info"></div>
+    </div>
+
+    <script>
+        // UPI Payment Configuration
+        const UPI_CONFIG = {
+            vpa: "krishgoyal3101@okhdfcbank",
+            name: "Kindera",
+            merchantCode: "" // Optional
+        };
+
+        const UPI_APPS = {
+            gpay: {
+                name: "Google Pay",
+                package: "com.google.android.apps.nbu.paisa.user"
+            },
+            phonepe: {
+                name: "PhonePe",
+                package: "com.phonepe.app"
+            },
+            paytm: {
+                name: "Paytm",
+                package: "net.one97.paytm"
+            },
+            bhim: {
+                name: "BHIM",
+                package: "in.org.npci.upiapp"
+            }
+        };
+
+        // Detect device
+        function detectDevice() {
+            const ua = navigator.userAgent;
+            return {
+                isAndroid: /Android/i.test(ua),
+                isIOS: /iPhone|iPad|iPod/i.test(ua),
+                isMobile: /Android|iPhone|iPad|iPod/i.test(ua),
+                userAgent: ua
+            };
+        }
+
+        // Generate UPI URL
+        function generateUpiUrl(amount) {
+            const txnId = 'TXN' + Date.now() + Math.floor(Math.random() * 1000);
+            const note = `Payment of ₹${amount}`;
+            
+            const params = {
+                pa: UPI_CONFIG.vpa,
+                pn: UPI_CONFIG.name,
+                am: amount.toFixed(2),
+                cu: "INR",
+                tn: note,
+                tr: txnId
+            };
+
+            if (UPI_CONFIG.merchantCode) {
+                params.mc = UPI_CONFIG.merchantCode;
+            }
+
+            const queryString = Object.entries(params)
+                .map(([k, v]) => `${k}=${encodeURIComponent(v)}`)
+                .join('&');
+
+            return { url: `upi://pay?${queryString}`, txnId };
+        }
+
+        // Launch UPI app
+        function launchUpiApp(appKey, amount) {
+            const device = detectDevice();
+            const { url, txnId } = generateUpiUrl(amount);
+            
+            console.log('Launching:', appKey, 'Amount:', amount, 'TxnID:', txnId);
+
+            if (device.isAndroid && appKey && UPI_APPS[appKey]) {
+                // Specific app on Android
+                const app = UPI_APPS[appKey];
+                const intent = `intent://${url.replace('upi://', '')}#Intent;scheme=upi;package=${app.package};end`;
+                window.location.href = intent;
+            } else if (device.isMobile) {
+                // Generic UPI URL for mobile
+                window.location.href = url;
+            } else {
+                // Desktop - show QR
+                showQR(url);
+                return;
+            }
+
+            // Show confirmation after delay
+            setTimeout(() => {
+                alert(`Transaction ID: ${txnId}\n\nComplete the payment in your UPI app.\n\nSave this Transaction ID for verification.`);
+            }, 2000);
+        }
+
+        // Generate QR Code
+        function showQR(upiUrl) {
+            const qrSection = document.getElementById('qr-section');
+            const qrContainer = document.getElementById('qr-container');
+            
+            // Google Charts QR API
+            const qrUrl = `https://chart.googleapis.com/chart?cht=qr&chs=250x250&chl=${encodeURIComponent(upiUrl)}&choe=UTF-8`;
+            
+            qrContainer.innerHTML = `<img src="${qrUrl}" alt="UPI QR Code">`;
+            qrSection.classList.add('active');
+        }
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', () => {
+            const amountInput = document.getElementById('amount');
+            const device = detectDevice();
+
+            // Display device info
+            document.getElementById('device-info').innerHTML = `
+                📱 Device: ${device.isMobile ? 'Mobile' : 'Desktop'}<br>
+                ${device.isAndroid ? '🤖 Android' : device.isIOS ? '🍎 iOS' : '💻 Desktop'}
+            `;
+
+            // Specific app buttons
+            document.querySelectorAll('.upi-app-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const app = btn.dataset.app;
+                    const amount = parseFloat(amountInput.value) || 101;
+                    
+                    if (amount < 1) {
+                        alert('Please enter a valid amount');
+                        return;
+                    }
+                    
+                    launchUpiApp(app, amount);
+                });
+            });
+
+            // Any app button
+            document.getElementById('pay-any-app').addEventListener('click', () => {
+                const amount = parseFloat(amountInput.value) || 101;
+                
+                if (amount < 1) {
+                    alert('Please enter a valid amount');
+                    return;
+                }
+                
+                launchUpiApp(null, amount);
+            });
+
+            // Show QR button
+            document.getElementById('show-qr').addEventListener('click', () => {
+                const amount = parseFloat(amountInput.value) || 101;
+                const { url } = generateUpiUrl(amount);
+                showQR(url);
+            });
+        });
+
+        console.log('✅ UPI Payment Gateway Ready!');
+        console.log('Supported Apps:', Object.values(UPI_APPS).map(a => a.name).join(', '));
+    </script>
+</body>
+</html>
