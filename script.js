@@ -5,7 +5,7 @@
 document.addEventListener("DOMContentLoaded", () => {
     // ========== CONFIGURATION ==========
     const BLANKET_PRICE = 101;
-    const UPI_ID = "krishgoyal3101@okhdfcbank";
+    const UPI_ID = "ritikranaagra82@oksbi";
     const UPI_NAME = "Kindera";
     const MERCHANT_CODE = ""; // Optional: Add if you have merchant code
     
